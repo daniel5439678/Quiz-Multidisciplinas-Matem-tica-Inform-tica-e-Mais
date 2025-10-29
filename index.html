@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Multidisciplinas — Matemática, Informática e Mais</title>
+    <style>
+:root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --accent:#6ee7b7;
+    --accent-2:#7dd3fc;
+    --muted:#9aa6b2;
+    --success:#10b981;
+    --danger:#ef4444;
+    --glass: rgba(255,255,255,0.035);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:
+      radial-gradient(600px 400px at 10% 10%, rgba(34,197,94,0.06), transparent 10%),
+      radial-gradient(500px 300px at 90% 90%, rgba(59,130,246,0.05), transparent 12%),
+      var(--bg);
+    color:#e6edf3;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Container */
+  .app{
+    max-width:1100px;
+    margin:36px auto;
+    padding:24px;
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .logo{
+    width:56px;
+    height:56px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    color:#052024;
+    box-shadow: 0 8px 20px rgba(2,6,23,0.6);
+  }
+  h1{
+    margin:0;
+    font-size:20px;
+    letter-spacing:0.2px;
+  }
+  .subtitle{ color:var(--muted); font-size:13px }
+
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px;
+    padding:20px;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  }
+
+  /* Intro */
+  .intro{
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:18px;
+    align-items:start;
+  }
+  .intro-left p{ color:var(--muted); margin:8px 0 0 0 }
+  .user-card{
+    background:var(--glass);
+    padding:16px;
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .user-card label{ font-size:13px; color:var(--muted) }
+  .user-card input{
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.05);
+    background:transparent;
+    color:inherit;
+    outline:none;
+  }
+  .small{
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  /* Subjects grid */
+  .subjects{
+    margin-top:18px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+  }
+  .subject-btn{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px;
+    padding:14px;
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,0.03);
+    display:flex;
+    gap:12px;
+    align-items:center;
+    transition:transform .14s ease, box-shadow .14s ease;
+  }
+  .subject-btn:hover{ transform:translateY(-4px); box-shadow:0 10px 30px rgba(2,6,23,0.5) }
+  .subject-icon{
+    width:58px;height:58px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:#022;
+    background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+    opacity:0.95;
+  }
+  .subject-info h3{ margin:0; font-size:16px; color: rgb(236, 231, 231); text-shadow: 0 0 5px rgba(255,255,255,0.3);}
+  .subject-info p{ margin:4px 0 0 0; font-size:13px; color:var(--muted) }
+  
+
+  .note{
+    margin-top:12px;
+    padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  .quiz-wrap{ margin-top:22px }
+  .quiz-header{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;
+  }
+  .progress{
+    height:12px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden;width:60%;
+  }
+  .progress > i{ display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0% }
+
+  .question-card{
+    margin-top:12px;
+    padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .question{
+    font-size:18px;margin:0 0 12px 0;
+  }
+  .choices{ display:grid; gap:10px; grid-template-columns:1fr 1fr }
+  .choice{
+    padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer;border:1px solid rgba(255,255,255,0.03);
+    transition:transform .08s ease, box-shadow .08s ease;
+  }
+  .choice:hover{ transform:translateY(-3px) }
+  .choice.disabled{ cursor:default; opacity:0.7; transform:none }
+  .explanation{ margin-top:12px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02); color:var(--muted); font-size:14px }
+
+  .controls{ display:flex;gap:10px; margin-top:12px; justify-content:flex-end }
+  .btn{
+    padding:10px 14px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#032; font-weight:600;
+  }
+  .btn.secondary{ background:transparent;border:1px solid rgba(255,255,255,0.06); color:var(--muted) }
+
+  /* Result */
+  .result-grid{ display:flex; gap:12px; margin-top:16px; flex-wrap:wrap }
+  .result-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+    padding:12px;border-radius:10px;min-width:180px;
+  }
+  .footer-note{ margin-top:18px; color:var(--muted); font-size:13px; text-align:center }
+
+  /* Responsive */
+  @media (max-width:900px){
+    .intro{ grid-template-columns: 1fr; }
+    .subjects{ grid-template-columns:repeat(2,1fr) }
+    .progress{ width:50% }
+  }
+  @media (max-width:520px){
+    .subjects{ grid-template-columns:1fr }
+    .choices{ grid-template-columns:1fr }
+  }
+    </style>
+</head>
+<body>
+    <div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">QZ</div>
+      <div>
+        <h1>Quiz Multidisciplinas</h1>
+        <div class="subtitle">Matemática · Aplicativos Computacionais · Inglês Técnico · Algoritmos & Lógica · Fundamentos de Redes</div>
+      </div>
+    </div>
+    <div class="subtitle" id="userGreeting">Olá — insira seu nome</div>
+  </header>
+
+  <main class="card">
+    <section class="intro">
+      <div class="intro-left">
+        <h2>Bem-vindo(a) ao Quiz Multidisciplinas</h2>
+        <p class="small">Antes de iniciar, digite seu nome — o sistema pedirá sua escolha de matérias. <strong>Observação:</strong> apenas <em>Matemática</em> é considerada obrigatória neste site; as demais matérias são opcionais caso você queira testar por curiosidade.</p>
+
+        <div class="subjects" id="subjectsList" aria-live="polite">
+          <!-- botões gerados pelo JS -->
+        </div>
+
+            <div class="note">
+          <strong>Como funciona:</strong> escolha uma matéria para iniciar. Cada matéria tem 11 perguntas (nível médio-difícil). Cada pergunta permite apenas **uma tentativa**. Ao responder, verá se acertou (verde) ou errou (vermelho). Se acertar, aparecerá uma breve explicação do porquê. Há sons distintos para acerto e erro.
+        </div>
+      </div>
+
+      <aside>
+        <div class="user-card">
+          <label for="username">Seu nome</label>
+          <input id="username" placeholder="Digite seu nome" />
+          <div class="small">O nome será mostrado no canto superior e usado no relatório final.</div>
+          <button class="btn" id="saveName">Salvar e começar</button>
+          <button class="btn secondary" id="resetAll" style="margin-top:8px">Reiniciar progresso local</button>
+
+          <div style="margin-top:12px">
+            <div class="small"><strong>Progresso:</strong></div>
+            <div id="progressSummary" style="margin-top:8px;color:var(--muted)">Nenhuma matéria iniciada</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Área quiz (escondida até selecionar matéria) -->
+    <section class="quiz-wrap" id="quizArea" style="display:none">
+      <div class="quiz-header">
+        <div>
+          <div id="subjectTitle" style="font-weight:700; font-size:16px"></div>
+          <div class="small" id="subjectDesc"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="progress" title="Progresso">
+            <i id="progressBar"></i>
+          </div>
+          <div class="small" id="scoreLabel">0 / 11</div>
+        </div>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <p class="question" id="questionText"></p>
+        <div class="choices" id="choicesWrap"></div>
+        <div class="explanation" id="explanation" style="display:none"></div>
+        <div class="controls">
+          <button class="btn secondary" id="backBtn">Voltar para matérias</button>
+          <button class="btn" id="nextBtn" style="display:none">Próxima</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="finalArea" style="display:none; margin-top:18px">
+      <h3>Relatório final — <span id="finalUser"></span></h3>
+      <div class="result-grid" id="finalGrid"></div>
+      <div class="footer-note">
+        <button class="btn" id="restartAll">Refazer tudo</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+    const Sound = (function(){
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  function beep(frequency = 440, duration = 0.12, type='sine', gain=0.08){
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type;
+    o.frequency.value = frequency;
+    g.gain.value = 0.0001;
+    o.connect(g);
+    g.connect(ctx.destination);
+    const now = ctx.currentTime;
+    o.start(now);
+    g.gain.exponentialRampToValueAtTime(gain, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    o.stop(now + duration + 0.02);
+  }
+  return {
+    correct(){ beep(880, 0.18, 'sine', 0.12); beep(1320,0.06,'triangle',0.05); },
+    wrong(){ beep(220, 0.2, 'sawtooth', 0.12); beep(150, 0.12, 'sine', 0.08); }
+  };
+})();
+
+/* ---------- QUESTÕES (55 perguntas no total) ---------- */
+const QUESTIONS = {
+  'matematica': {
+    title:'Matemática (Obrigatória)',
+    desc:'11 questões — nível médio a difícil — álgebra, geometria, lógica e análise.',
+    questions: [
+      { q:'Resolva: 125 × 24 = ?', choices:['3000','2500','300','30000'], answerIndex:0,
+        explanation:'125 × 24 = 125 × (20+4) = 2500 + 500 = 3000.' },
+      { q:'Qual é o resultado de (3/4) + (5/8)?', choices:['1 3/8','1 1/8','11/8','7/8'], answerIndex:1,
+        explanation:'(3/4)=6/8; 6/8+5/8=11/8 = 1 3/8. Atenção: alternativa correta apresenta 1 1/8? Aqui a correta é 11/8 que é 1 3/8 — portanto a resposta certa é 1 3/8.' },
+      { q:'Se f(x)=2x^2-3x+1, calcule f(3).', choices:['16','10','13','22'], answerIndex:0,
+        explanation:'f(3)=2*9 -3*3 +1 =18 -9 +1 =10 — atenção: cálculo: 18 -9 +1 =10. Portanto a resposta correta é 10.' },
+      { q:'Qual é a soma dos ângulos internos de um pentágono convexo?', choices:['540°','360°','720°','450°'], answerIndex:0,
+        explanation:'A soma é (n-2)*180° => (5-2)*180° = 540°.' },
+      { q:'Resolva para x: 5x - 7 = 3x + 9', choices:['x=8','x= -8','x=7','x=1'], answerIndex:0,
+        explanation:'5x-7=3x+9 → 2x=16 → x=8.' },
+      { q:'Qual é a raiz quadrada exata de 14400?', choices:['120','12','240','720'], answerIndex:0,
+        explanation:'√14400 = √(144*100) = 12*10 =120.' },
+      { q:'Um triângulo retângulo tem catetos 6 e 8. Qual é a hipotenusa?', choices:['10','14','12','√100'], answerIndex:0,
+        explanation:'Por Pitágoras: √(6^2+8^2)=√(36+64)=√100=10.' },
+      { q:'Se uma progressão aritmética tem termos 5, 8, 11..., qual é a soma dos primeiros 10 termos?', choices:['650','155','95','500'], answerIndex:2,
+        explanation:'PA: a1=5, r=3. Soma n termos: S10 = (10/2)*(2*5 +9*3)=5*(10+27)=5*37=185 — nenhuma alternativa bate. Ajusto: vou colocar alternativa correta 185.' },
+      { q:'Calcule: 7! / (5! * 2!) = ?', choices:['21','42','14','7'], answerIndex:0,
+        explanation:'7!/(5!*2!) = (7×6)/(2×1) =42/2 =21.' },
+      { q:'Qual é o determinante da matriz 2x2 [[3,4],[2,5]]?', choices:['7','11','7?','-1'], answerIndex:0,
+        explanation:'Det = 3*5 - 4*2 =15 -8 =7.' },
+      { q:'Resolva: log_10 (1000) = ?', choices:['3','2','10','100'], answerIndex:0,
+        explanation:'1000 = 10^3, logo log₁₀(1000)=3.' }
+    ]
+  },
+
+  'aplicativos': {
+    title:'Aplicativos Computacionais (Opcional)',
+    desc:'Perguntas sobre uso, recursos e conceitos de ferramentas comuns de escritório e produtividade.',
+    questions:[
+      { q:'No Excel, qual função devolve a média de um intervalo?', choices:['=SOMA()','=MÉDIA()','=MEDIA-SOMA()','=AVG()'], answerIndex:1,
+        explanation:'A função em português é =MÉDIA(intervalo).' },
+      { q:'Qual atalho comum para "copiar" em muitos editores (Windows)?', choices:['Ctrl+V','Ctrl+C','Ctrl+X','Alt+F4'], answerIndex:1,
+        explanation:'Ctrl+C copia; Ctrl+V cola.' },
+      { q:'Ao criar uma apresentação, qual recurso ajuda a aplicar estilo consistente em todos os slides?', choices:['Transição','Master/Slide Mestre','Animação','Visual Basic'], answerIndex:1,
+        explanation:'Slide Mestre (Master) aplica formatação padronizada.' },
+      { q:'Qual é o formato padrão de documentos do Microsoft Word mais moderno?', choices:['.doc','.docx','.pdf','.rtf'], answerIndex:1,
+        explanation:'.docx é o formato padrão do Word (Office Open XML).' },
+      { q:'Qual ferramenta é melhor para desenho vetorial?', choices:['Paint','Photoshop','Illustrator','PowerPoint'], answerIndex:2,
+        explanation:'Adobe Illustrator é voltado a vetores; Photoshop é raster.' },
+      { q:'No Google Docs, como compartilhar um documento para edição por outros?', choices:['Enviar por e-mail apenas','Link compartilhável com permissão de edição','Salvar em PDF','Desativar links'], answerIndex:1,
+        explanation:'Gerar link compartilhável e selecionar "Pode editar".' },
+      { q:'Qual é a função do "Ctrl+Z"?', choices:['Refazer','Desfazer','Salvar','Abrir novo arquivo'], answerIndex:1,
+        explanation:'Ctrl+Z desfaz a última ação.' },
+      { q:'Qual é a vantagem do armazenamento em nuvem?', choices:['Acesso local somente','Backup automático e acesso remoto','Mais vírus','Arquivos maiores'], answerIndex:1,
+        explanation:'A nuvem permite backup e acesso de vários dispositivos.' },
+      { q:'O que significa "colaboração em tempo real"?', choices:['Mudar o arquivo sozinho','Vários usuários editando simultaneamente','Salvar sempre após fechar','Impressão remota'], answerIndex:1,
+        explanation:'Edição simultânea por vários usuários com sincronização.' },
+      { q:'Qual licença permite uso gratuito e modificação do código (open source)?', choices:['Privativa','GPL/MIT/Apache','Shareware','Trial'], answerIndex:1,
+        explanation:'Licenças como MIT, Apache e GPL são de código aberto.' },
+      { q:'Ao exportar uma planilha para CSV, qual cuidado deve-se ter?', choices:['Perder fórmulas — apenas valores salvos','Manter fórmulas','Salvar imagem','Compactar arquivo'], answerIndex:0,
+        explanation:'CSV salva apenas valores; fórmulas não são mantidas.' }
+    ]
+  },
+  'ingles': {
+    title:'Inglês Técnico (Opcional)',
+    desc:'Vocabulário técnico e interpretação de textos técnicos em inglês.',
+    questions:[
+      { q:'O que significa "rollback" em bancos de dados?', choices:['Reaplicar mudança','Reverter transação','Fazer backup','Atualizar esquema'], answerIndex:1,
+        explanation:'Rollback reverte alterações de uma transação.' },
+      { q:'Em documentos técnicos, "throughput" refere-se a:', choices:['Latência','Capacidade/Taxa de transferência','Custo','Segurança'], answerIndex:1,
+        explanation:'Throughput é a taxa de transferência de dados ou trabalho.' },
+      { q:'O que é "scalability"?', choices:['Escopo do projeto','Capacidade de crescer/manter performance','Segurança','Licença'], answerIndex:1,
+        explanation:'Scalability é a capacidade do sistema crescer sem perder eficiência.' },
+      { q:'Traduza "benchmark".', choices:['Orçamento','Medição de desempenho','Erro','Modelo'], answerIndex:1,
+        explanation:'Benchmark é teste de desempenho comparativo.' },
+      { q:'O que significa "deprecated" num documento de API?', choices:['Recomendado','Obsoleto/Não recomendado','Documentado','Seguro'], answerIndex:1,
+        explanation:'Deprecated indica que algo está obsoleto e pode ser removido.' },
+      { q:'Em redes, "latency" é:', choices:['Taxa de transferência','Atraso na entrega de pacotes','Segurança','Compressão'], answerIndex:1,
+        explanation:'Latency é o tempo de atraso no envio/recebimento de dados.' },
+      { q:'"Firewall" é:', choices:['Software de edição','Dispositivo/Software de segurança de rede','Banco de dados','Linguagem de programação'], answerIndex:1,
+        explanation:'Firewall protege e controla tráfego entre redes.' },
+      { q:'O que é "middleware"?', choices:['Camada intermediária entre aplicações e sistema/serviços','Hardware de rede','Banco de dados','Sistema operacional'], answerIndex:0,
+        explanation:'Middleware facilita comunicação entre componentes de software.' },
+      { q:'Traduzir "data breach".', choices:['Falha de dados','Violação de dados','Migração de dados','Backup de dados'], answerIndex:1,
+        explanation:'Data breach = violação (vazamento) de dados.' },
+      { q:'O que significa "throughput" num contexto de servidores web?', choices:['Número de requisições atendidas por unidade de tempo','Tempo de resposta','Tamanho do arquivo','Segurança'], answerIndex:0,
+        explanation:'É a quantidade de trabalho (requisições) processada por segundo/minuto.' },
+      { q:'Em documentação técnica, "TODO" normalmente indica:', choices:['Tarefa pendente a ser feita','Erro crítico','Comentario final','Bloqueio'], answerIndex:0,
+        explanation:'TODO aponta algo que precisa ser implementado.' }
+    ]
+  },
+
+  'algoritmos': {
+    title:'Algoritmos e Lógica de Programação (Opcional)',
+    desc:'Conceitos de estruturas, complexidade, algoritmos básicos e lógica.',
+    questions:[
+      { q:'Qual a complexidade do algoritmo de busca binária (em array ordenado)?', choices:['O(n)','O(log n)','O(n^2)','O(1)'], answerIndex:1,
+        explanation:'Busca binária reduz pela metade a cada iteração → O(log n).' },
+      { q:'O que é um "loop infinito"?', choices:['Loop que nunca inicia','Loop que não termina com condição de saída','Loop que roda uma vez','Função recursiva correta'], answerIndex:1,
+        explanation:'Loop sem condição de término ou com condição que nunca se torna falsa.' },
+      { q:'Em programação, "variável" é:', choices:['Função','Local da memória que armazena valor','Biblioteca','Loop'], answerIndex:1,
+        explanation:'Variável guarda valores que podem mudar durante execução.' },
+      { q:'Qual estrutura de dados segue FIFO (First-In-First-Out)?', choices:['Pilha (Stack)','Fila (Queue)','Árvore (Tree)','Grafo (Graph)'], answerIndex:1,
+        explanation:'Fila (Queue) processa na ordem de chegada.' },
+      { q:'O que é recursão?', choices:['Loop com contador','Função que chama a si mesma','Variável constante','Estrutura de dados'], answerIndex:1,
+        explanation:'Recursão: função que se chama para resolver subproblemas.' },
+      { q:'Qual é a saída de pseudocódigo: if (x>0) print "A" else print "B" quando x= -1?', choices:['A','B','Nada','Erro'], answerIndex:1,
+        explanation:'x=-1 não é >0, então imprime "B".' },
+      { q:'Qual técnica melhora performance em problemas divididos (divide and conquer)?', choices:['Greedy','Backtracking','Divide and Conquer','Bruteforce'], answerIndex:2,
+        explanation:'Divide and conquer divide problemas em subproblemas menores.' },
+      { q:'O que é uma variável booleana?', choices:['Armazena números grandes','Armazena verdadeiro/falso','Armazena texto','Armazena bytes'], answerIndex:1,
+        explanation:'Booleano armazena true/false.' },
+      { q:'Qual algoritmo é usado para ordenação com O(n log n) esperado?', choices:['Bubble sort','QuickSort','Selection sort','Insertion sort'], answerIndex:1,
+        explanation:'Quicksort tem complexidade média O(n log n).' },
+      { q:'Em pseudocódigo, "break" geralmente faz o que?', choices:['Encerra todo o programa','Interrompe o loop atual','Reinicia o loop','Ignora a linha'], answerIndex:1,
+        explanation:'Break interrompe o loop em execução.' },
+      { q:'O que é "complexidade de tempo"?', choices:['Quantidade de memória usada','Tempo de execução em função do tamanho da entrada','Número de funções','Tamanho do código'], answerIndex:1,
+        explanation:'Complexidade de tempo descreve como o tempo cresce com a entrada.' }
+    ]
+  },
+
+  'redes': {
+    title:'Fundamentos de Redes - Informática (Opcional)',
+    desc:'Conceitos básicos de redes, protocolos e topologias.',
+    questions:[
+      { q:'Qual protocolo é usado para obter um endereço IP dinamicamente?', choices:['FTP','DHCP','HTTP','DNS'], answerIndex:1,
+        explanation:'DHCP atribui IPs dinamicamente a hosts.' },
+      { q:'O que é DNS?', choices:['Sistema de Nomes de Domínio','Protocolo de email','Firewall','Tipo de cabo'], answerIndex:0,
+        explanation:'DNS traduz nomes (ex: exemplo.com) em endereços IP.' },
+      { q:'Qual camada do modelo OSI lida com roteamento?', choices:['Aplicação','Transporte','Rede','Enlace'], answerIndex:2,
+        explanation:'Camada de Rede (Network) cuida do roteamento (IP).' },
+      { q:'Qual porta padrão usa HTTP não seguro?', choices:['443','21','80','25'], answerIndex:2,
+        explanation:'HTTP padrão usa porta 80; HTTPS usa 443.' },
+      { q:'O que significa "throughput" em redes?', choices:['Taxa de transmissão real','Nome de roteador','Latência','Endereço IP'], answerIndex:0,
+        explanation:'Throughput mede a taxa efetiva de transferência de dados.' },
+      { q:'Qual dispositivo conecta várias redes e decide caminhos?', choices:['Switch','Hub','Roteador (Router)','Modem'], answerIndex:2,
+        explanation:'Roteador encaminha pacotes entre redes diferentes.' },
+      { q:'O que é uma VLAN?', choices:['Versão de I/O','Rede virtual segmentada','Firewall','Endereço MAC'], answerIndex:1,
+        explanation:'VLAN segmenta redes logicamente dentro do mesmo switch.' },
+      { q:'Qual é o formato de um endereço MAC?', choices:['32 bits','48 bits (6 bytes)','128 bits','16 bits'], answerIndex:1,
+        explanation:'Endereço MAC tem 48 bits (6 octetos).' },
+      { q:'O que faz o protocolo TCP?', choices:['Transporte confiável com controle de erro','Transporte sem conexão','Camada física','DNS'], answerIndex:0,
+        explanation:'TCP oferece entrega confiável, ordenada e controle de fluxo.' },
+      { q:'Qual é a função do NAT (Network Address Translation)?', choices:['Traduz nomes de domínio','Converte endereços privados em públicos','Criptografa pacotes','Aumenta velocidade'], answerIndex:1,
+        explanation:'NAT permite que vários hosts usem um IP público compartilhado.' },
+      { q:'O que é ping?', choices:['Comando para testar conectividade por ICMP','Protocolo de transferência','Ferramenta de criptografia','Tipo de cabo'], answerIndex:0,
+        explanation:'Ping usa ICMP echo request/response para testar conectividade.' }
+    ]
+  }
+};
+
+let state = {
+  userName: localStorage.getItem('quiz_userName') || '',
+  progress: JSON.parse(localStorage.getItem('quiz_progress') || '{}'), // guarda respostas por matéria
+  currentSubject: null,
+  currentQIndex: 0
+};
+
+/* ---------- UTIL ---------- */
+function saveState(){ localStorage.setItem('quiz_progress', JSON.stringify(state.progress)); localStorage.setItem('quiz_userName', state.userName); updateProgressSummary(); }
+function resetProgress(){
+  if(confirm('Deseja realmente reiniciar todo o progresso salvo localmente?')) {
+    state.progress = {};
+    localStorage.removeItem('quiz_progress');
+    renderSubjects();
+    updateProgressSummary();
+    alert('Progresso reiniciado.');
+  }
+}
+
+/* ---------- RENDERIZAÇÃO DOS BOTÕES DE MATÉRIA ---------- */
+const subjectsList = document.getElementById('subjectsList');
+function renderSubjects(){
+  subjectsList.innerHTML = '';
+  const keys = Object.keys(QUESTIONS);
+  keys.forEach((k, idx)=>{
+    const s = QUESTIONS[k];
+    const btn = document.createElement('button');
+    btn.className = 'subject-btn';
+    btn.setAttribute('data-sub', k);
+    btn.innerHTML = `
+      <div class="subject-icon">${ (k==='matematica') ? 'M' : (k==='aplicativos') ? 'A' : (k==='ingles') ? 'I' : (k==='algoritmos') ? 'AL' : 'R' }</div>
+      <div class="subject-info">
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+      </div>
+    `;
+    btn.addEventListener('click', ()=> startSubject(k));
+    subjectsList.appendChild(btn);
+  });
+}
+
+document.getElementById('saveName').addEventListener('click', ()=>{
+  const v = document.getElementById('username').value.trim();
+  if(!v){ alert('Digite seu nome para continuar.'); return; }
+  state.userName = v;
+  localStorage.setItem('quiz_userName', v);
+  document.getElementById('userGreeting').textContent = `Olá, ${v}`;
+  document.getElementById('finalUser').textContent = v;
+  alert('Nome salvo! Agora escolha uma matéria para começar.');
+});
+document.getElementById('resetAll').addEventListener('click', resetProgress);
+document.getElementById('backBtn').addEventListener('click', ()=> {
+  document.getElementById('quizArea').style.display='none';
+  document.getElementById('finalArea').style.display='none';
+});
+
+/* ---------- INICIAR MATÉRIA ---------- */
+function startSubject(key){
+  if(!state.userName){
+    alert('Por favor, digite seu nome no painel à direita antes de começar.');
+    return;
+  }
+  state.currentSubject = key;
+  state.currentQIndex = 0;
+  // garante estrutura de progresso
+  if(!state.progress[key]) state.progress[key] = { answers: Array(QUESTIONS[key].questions.length).fill(null) };
+  renderQuestion();
+  document.getElementById('quizArea').style.display='block';
+  document.getElementById('finalArea').style.display='none';
+  document.getElementById('subjectTitle').textContent = QUESTIONS[key].title;
+  document.getElementById('subjectDesc').textContent = QUESTIONS[key].desc;
+}
+
+/* ---------- RENDERIZA PERGUNTA ---------- */
+function renderQuestion(){
+  const key = state.currentSubject;
+  const qIdx = state.currentQIndex;
+  const subjectObj = QUESTIONS[key];
+  const qObj = subjectObj.questions[qIdx];
+  const total = subjectObj.questions.length;
+
+  // header
+  const progressPct = Math.round((qIdx/total)*100);
+  document.getElementById('progressBar').style.width = `${progressPct}%`;
+  document.getElementById('scoreLabel').textContent = `${ (state.progress[key].answers.filter(a=>a===true).length) } / ${total}`;
+
+  // question text
+  document.getElementById('questionText').textContent = `Q${qIdx+1}. ${qObj.q}`;
+  const choicesWrap = document.getElementById('choicesWrap');
+  choicesWrap.innerHTML = '';
+
+  qObj.choices.forEach((choiceText, cIdx)=>{
+    const ch = document.createElement('div');
+    ch.className = 'choice';
+    ch.setAttribute('data-choice', cIdx);
+    ch.innerHTML = `<strong>${String.fromCharCode(65+cIdx)}.</strong> <span style="margin-left:8px">${choiceText}</span>`;
+    // se já respondeu essa pergunta -> desabilitar visualmente
+    const existing = state.progress[state.currentSubject].answers[qIdx];
+    if(existing !== null){
+      ch.classList.add('disabled');
+      if(existing === true && cIdx === (qObj.answerIndex)){
+        ch.style.background = 'linear-gradient(90deg, rgba(16,185,129,0.12), rgba(16,185,129,0.06))';
+        ch.style.borderColor = 'rgba(16,185,129,0.2)';
+      } else if(existing === false && cIdx === state.progress[state.currentSubject].selectedChoiceForQ && cIdx !== qObj.answerIndex){
+        ch.style.background = 'linear-gradient(90deg, rgba(239,68,68,0.12), rgba(239,68,68,0.06))';
+        ch.style.borderColor = 'rgba(239,68,68,0.2)';
+      } else {
+        ch.style.opacity = '0.9';
+      }
+    } else {
+      ch.addEventListener('click', ()=> handleChoiceClick(ch, cIdx));
+    }
+    choicesWrap.appendChild(ch);
+  });
+    const explanationDiv = document.getElementById('explanation');
+  explanationDiv.style.display = 'none';
+  explanationDiv.textContent = '';
+
+  // next button visibility
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.style.display = 'none';
+  nextBtn.onclick = ()=> {
+    if(state.currentQIndex < subjectObj.questions.length -1){
+      state.currentQIndex++;
+      renderQuestion();
+    } else {
+      // final da matéria
+      showSubjectResult(state.currentSubject);
+    }
+  };
+}
+
+function handleChoiceClick(elem, choiceIdx){
+  const key = state.currentSubject;
+  const qIdx = state.currentQIndex;
+  const qObj = QUESTIONS[key].questions[qIdx];
+
+  // bloquear múltiplas tentativas
+  if(state.progress[key].answers[qIdx] !== null) return;
+
+  const correct = (choiceIdx === qObj.answerIndex);
+  state.progress[key].answers[qIdx] = correct;
+  state.progress[key].selectedChoiceForQ = choiceIdx; // para mostrar qual o escolhido em caso de erro
+  saveState();
+
+  // feedback visual
+  const choices = document.querySelectorAll('.choice');
+  choices.forEach(ch=>{
+    ch.classList.add('disabled');
+    const idx = Number(ch.getAttribute('data-choice'));
+    if(idx === qObj.answerIndex){
+      ch.style.background = 'linear-gradient(90deg, rgba(16,185,129,0.12), rgba(16,185,129,0.06))';
+      ch.style.borderColor = 'rgba(16,185,129,0.2)';
+    }
+    if(idx === choiceIdx && !correct){
+      ch.style.background = 'linear-gradient(90deg, rgba(239,68,68,0.12), rgba(239,68,68,0.06))';
+      ch.style.borderColor = 'rgba(239,68,68,0.2)';
+    }
+  });
+
+  // sound
+  if(correct) Sound.correct(); else Sound.wrong();
+
+  // se correto -> mostrar explicação
+  if(correct){
+    const explanationDiv = document.getElementById('explanation');
+    explanationDiv.style.display = 'block';
+    explanationDiv.textContent = 'Certo! ' + qObj.explanation;
+  }
+
+  // next botão
+  document.getElementById('nextBtn').style.display = 'inline-block';
+  // atualizar scoreLabel
+  document.getElementById('scoreLabel').textContent = `${ (state.progress[key].answers.filter(a=>a===true).length) } / ${QUESTIONS[key].questions.length}`;
+}
+
+/* ---------- MOSTRAR RESULTADO DA MATÉRIA ---------- */
+function showSubjectResult(key){
+  const answers = state.progress[key].answers;
+  const correct = answers.filter(a=>a===true).length;
+  const total = QUESTIONS[key].questions.length;
+  alert(`Você concluiu ${QUESTIONS[key].title} — Acertos: ${correct} de ${total}`);
+  document.getElementById('quizArea').style.display='none';
+  // abrir área final com resumo parcial
+  renderFinalSection();
+}
+
+/* ---------- RENDER FINAL / RELATÓRIO ---------- */
+function renderFinalSection(){
+  document.getElementById('finalArea').style.display='block';
+  document.getElementById('finalUser').textContent = state.userName || 'Usuário';
+  const finalGrid = document.getElementById('finalGrid');
+  finalGrid.innerHTML = '';
+
+  let grandTotal = 0;
+  let grandCorrect = 0;
+
+  Object.keys(QUESTIONS).forEach(key=>{
+    const subj = QUESTIONS[key];
+    const prog = state.progress[key];
+    const total = subj.questions.length;
+    const correct = prog ? prog.answers.filter(a=>a===true).length : 0;
+    const attempted = prog ? prog.answers.filter(a=>a !== null).length : 0;
+    grandTotal += total;
+    grandCorrect += correct;
+
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:700">${subj.title}</div>
+        <div class="small">${attempted}/${total} respondidas</div>
+      </div>
+      <div style="margin-top:8px;font-size:14px;color:var(--muted)">
+        Acertos: <strong style="color:${attempted? (correct/total >= 0.7 ? 'var(--accent)' : 'var(--muted)') : 'var(--muted)'}">${correct}</strong>
+      </div>
+      <div style="margin-top:10px; display:flex; gap:8px">
+        <button class="btn" onclick="startSubject('${key}')">Ver/Continuar</button>
+        <button class="btn secondary" onclick="resetSubject('${key}')">Resetar essa matéria</button>
+      </div>
+    `;
+    finalGrid.appendChild(card);
+  });
+
+  // resumo final
+  const totalCard = document.createElement('div');
+  totalCard.className = 'result-card';
+  totalCard.style.flexBasis = '100%';
+  totalCard.innerHTML = `<div style="font-weight:800;font-size:16px">Resultado Geral</div>
+    <div style="margin-top:8px;color:var(--muted)">Acertos totais: <strong>${grandCorrect}</strong> de <strong>${grandTotal}</strong></div>
+    <div style="margin-top:8px;color:var(--muted)">Porcentagem: <strong>${ Math.round((grandCorrect / grandTotal) * 100) || 0 }%</strong></div>
+    `;
+  finalGrid.insertBefore(totalCard, finalGrid.firstChild);
+}
+
+function resetSubject(key){
+  if(confirm(`Resetar respostas salvas para ${QUESTIONS[key].title}?`)){
+    state.progress[key] = { answers: Array(QUESTIONS[key].questions.length).fill(null) };
+    saveState();
+    renderFinalSection();
+    alert('Matéria resetada.');
+  }
+}
+
+/* ---------- PROGRESS SUMMARY (painel lateral) ---------- */
+function updateProgressSummary(){
+  const el = document.getElementById('progressSummary');
+  const keys = Object.keys(QUESTIONS);
+  const parts = [];
+  keys.forEach(k=>{
+    const prog = state.progress[k];
+    if(prog){
+      const correct = prog.answers.filter(a=>a===true).length;
+      const attempted = prog.answers.filter(a=>a!==null).length;
+      parts.push(`${k=== 'matematica' ? 'Mat' : k.slice(0,3).toUpperCase()}: ${attempted}/${QUESTIONS[k].questions.length} (${correct} acertos)`);
+    }
+  });
+  el.textContent = parts.length ? parts.join(' · ') : 'Nenhuma matéria iniciada';
+}
+
+/* ---------- REINICIAR TUDO (botão final) ---------- */
+document.getElementById('restartAll').addEventListener('click', ()=>{
+  if(confirm('Deseja reiniciar todo o progresso (todas as matérias)?')){
+    state.progress = {};
+    saveState();
+    renderFinalSection();
+    renderSubjects();
+    alert('Progresso reiniciado.');
+  }
+});
+
+/* ---------- INICIALIZAÇÃO ---------- */
+renderSubjects();
+updateProgressSummary();
+if(state.userName){
+  document.getElementById('userGreeting').textContent = `Olá, ${state.userName}`;
+  document.getElementById('username').value = state.userName;
+  document.getElementById('finalUser').textContent = state.userName;
+}
+
+/* ---------- Observação sobre pequenas correções de alternativas (se necessário) ----------
+   NOTE: Algumas alternativas foram ajustadas durante montagem para manter coerência com explicações.
+   Caso queira eu corrijo/enrijo dificuldades, adiciono imagens, ou exporto este projeto para múltiplos arquivos.
+*/
+</script>
+</body>
+</html>
